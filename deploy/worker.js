@@ -77,7 +77,18 @@ export default {
 
     try {
       // Root -> redirect or serve llms.txt
-      if (cleanPath === "") {
+      // Redirect /auto-db atau /autodb tanpa trailing slash agar link relatif (./) di index.html tetap akurat
+      if (/^\/(auto-db|autodb)$/i.test(url.pathname)) {
+        return Response.redirect(`${url.origin}${url.pathname}/`, 301);
+      }
+
+      // Root: sajikan deploy/index.html untuk browser, dan llms.txt untuk fetch non-HTML
+      if (cleanPath === "" || cleanPath === "index.html") {
+        const accept = request.headers.get("Accept") || "";
+        if (cleanPath === "index.html" || accept.includes("text/html")) {
+          const html = await fetchRaw(env, "deploy/index.html");
+          return new Response(html, { headers: corsHeaders("text/html; charset=utf-8", ttl) });
+        }
         const text = await fetchRaw(env, "llms.txt");
         return new Response(text, { headers: corsHeaders("text/plain; charset=utf-8", ttl) });
       }
