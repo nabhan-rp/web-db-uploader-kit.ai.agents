@@ -1,0 +1,26 @@
+# Web DB Uploader Kit
+
+> General-purpose, zero-PII framework for LLM-assisted semi-automated bulk data entry, media QA, read-only auditing, and structured reconciliation on web admin portals.
+
+## Quick Entry (Read First)
+- [Master Skill Summary](SKILL.md): Compact operational rules, guardrails, and execution contract for LLMs.
+- [Machine Manifest](manifest.json): Structured JSON index of all modules and loading modes.
+
+## Core Modules (Load in Order)
+- [01 Workflow End-to-End](core/01-workflow-end-to-end.md): 5-phase pipeline from pre-flight deduplication to final recap.
+- [02 Rules, Guards & Boundaries](core/02-rules-guards-boundaries.md): Hard safety rules, PII boundaries, Save vs Verify separation.
+- [03 Data Reconciliation](core/03-data-reconciliation.md): Authoritative source hierarchy (ID document vs spreadsheet) and anomaly taxonomy.
+- [04 Media & Crop SOP](core/04-media-and-crop-sop.md): Portrait and ID-card crop standards, non-generative vs generative editing limits.
+- [05 Browser Friction Playbook](core/05-browser-friction-playbook.md): Handling masked/password-typed ID or phone fields, permission prompts, step limits, and checkpoint batching.
+- [06 Audit & Recap Protocol](core/06-audit-and-recap-protocol.md): Zero-mutation 2-stage read-only audit (list scan + 1-by-1 detail scan) and final XLSX/CSV recap spec.
+
+## Prompt Templates
+- [00 Master Kickoff Prompt](prompts/00-master-kickoff-prompt.md): Initial project setup prompt with `{{VARIABLES}}`.
+- [01 Pre-Flight Check Prompt](prompts/01-preflight-check-prompt.md): Deduplication and ID-pattern validation prompt.
+- [02 Batch Input Prompt](prompts/02-batch-input-prompt.md): Checkpointed batch execution prompt.
+- [03 Read-Only Audit Prompt](prompts/03-readonly-audit-prompt.md): Fast read-only completeness & attachment audit prompt.
+- [04 Final Recap Prompt](prompts/04-final-recap-prompt.md): Final Excel/CSV recap and anomaly report prompt.
+
+## Portal Profiles (Pluggable Configuration)
+- [Portal Profile Template](profiles/portal-profile.template.md): Blank configuration schema for any target web portal.
+- [Example Membership Portal Profile](profiles/example-membership-portal.md): Generic non-PII example illustrating multi-step form configuration.

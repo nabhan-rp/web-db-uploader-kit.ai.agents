@@ -1,0 +1,70 @@
+{
+  "name": "web-db-uploader-kit",
+  "version": "1.0.0",
+  "description": "General-purpose, zero-PII LLM playbook for semi-automated web portal bulk data entry, media QA, read-only auditing, and reconciliation.",
+  "pii_policy": "zero-pii-strict",
+  "distribution_modes": [
+    "manual_upload_gemini_task",
+    "github_raw_fetch",
+    "cloudflare_workers_pages"
+  ],
+  "entrypoints": {
+    "human_readme": "README.md",
+    "llm_index": "llms.txt",
+    "skill_summary": "SKILL.md",
+    "bundle_endpoint_worker": "/bundle.md"
+  },
+  "modules": [
+    {
+      "id": "skill",
+      "path": "SKILL.md",
+      "role": "master_skill"
+    },
+    {
+      "id": "workflow",
+      "path": "core/01-workflow-end-to-end.md",
+      "role": "core"
+    },
+    {
+      "id": "guards",
+      "path": "core/02-rules-guards-boundaries.md",
+      "role": "core"
+    },
+    {
+      "id": "reconciliation",
+      "path": "core/03-data-reconciliation.md",
+      "role": "core"
+    },
+    {
+      "id": "media_sop",
+      "path": "core/04-media-and-crop-sop.md",
+      "role": "core"
+    },
+    {
+      "id": "friction_playbook",
+      "path": "core/05-browser-friction-playbook.md",
+      "role": "core"
+    },
+    {
+      "id": "audit_recap",
+      "path": "core/06-audit-and-recap-protocol.md",
+      "role": "core"
+    }
+  ],
+  "prompts": [
+    "prompts/00-master-kickoff-prompt.md",
+    "prompts/01-preflight-check-prompt.md",
+    "prompts/02-batch-input-prompt.md",
+    "prompts/03-readonly-audit-prompt.md",
+    "prompts/04-final-recap-prompt.md"
+  ],
+  "profiles": [
+    "profiles/portal-profile.template.md",
+    "profiles/example-membership-portal.md"
+  ],
+  "deploy": [
+    "deploy/wrangler.toml",
+    "deploy/worker.js",
+    "deploy/index.html"
+  ]
+}

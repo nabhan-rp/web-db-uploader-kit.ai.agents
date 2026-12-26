@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web DB Uploader Kit — LLM Knowledge Hub</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8; --accent: #10b981; --border: #334155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { margin: 0 0 0.5rem; font-size: 1.8rem; }
+    p.sub { color: var(--muted); margin: 0 0 1.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.1rem; color: var(--accent); }
+    ul { margin: 0; padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #0b1220; padding: 0.15rem 0.4rem; border-radius: 6px; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Web DB Uploader Kit</h1>
+    <p class="sub">Framework generik tanpa PII untuk otomasi (semi) otomatis input database web portal, QA media, audit read-only, dan rekap akhir.</p>
+
+    <div class="card">
+      <h2>Entrypoints untuk LLM</h2>
+      <ul>
+        <li><a href="./llms.txt"><code>/llms.txt</code></a> — Indeks standar penemuan LLM</li>
+        <li><a href="./manifest.json"><code>/manifest.json</code></a> — Manifest JSON terstruktur</li>
+        <li><a href="./SKILL.md"><code>/SKILL.md</code></a> — Ringkasan skill padat (drop-in)</li>
+        <li><a href="./bundle.md"><code>/bundle.md</code></a> — Gabungan seluruh modul inti (khusus mode Cloudflare Worker)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Modul Inti (<code>core/</code>)</h2>
+      <ul>
+        <li><a href="./core/01-workflow-end-to-end.md">01 — Workflow End-to-End (5 Fase)</a></li>
+        <li><a href="./core/02-rules-guards-boundaries.md">02 — Rules, Guards &amp; Boundaries</a></li>
+        <li><a href="./core/03-data-reconciliation.md">03 — Data Reconciliation &amp; Anomali</a></li>
+        <li><a href="./core/04-media-and-crop-sop.md">04 — Media &amp; Crop SOP</a></li>
+        <li><a href="./core/05-browser-friction-playbook.md">05 — Browser Friction Playbook</a></li>
+        <li><a href="./core/06-audit-and-recap-protocol.md">06 — Audit &amp; Recap Protocol</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Template Prompt &amp; Profil</h2>
+      <ul>
+        <li><a href="./prompts/00-master-kickoff-prompt.md">00 — Master Kickoff Prompt</a></li>
+        <li><a href="./prompts/01-preflight-check-prompt.md">01 — Pre-Flight Check Prompt</a></li>
+        <li><a href="./prompts/02-batch-input-prompt.md">02 — Batch Input Prompt</a></li>
+        <li><a href="./prompts/03-readonly-audit-prompt.md">03 — Read-Only Audit Prompt</a></li>
+        <li><a href="./prompts/04-final-recap-prompt.md">04 — Final Recap Prompt</a></li>
+        <li><a href="./profiles/portal-profile.template.md">Template Profil Portal (Generik)</a></li>
+        <li><a href="./profiles/example-membership-portal.md">Contoh Profil Portal Keanggotaan</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

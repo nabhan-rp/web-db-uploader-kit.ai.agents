@@ -1,0 +1,10 @@
+name = "web-db-uploader-kit"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Ganti dengan pemilik, nama repo, dan branch GitHub publik Anda
+GITHUB_OWNER = "YOUR_GITHUB_USERNAME"
+GITHUB_REPO = "web-db-uploader-kit"
+GITHUB_BRANCH = "main"
+CACHE_TTL_SECONDS = "300"
