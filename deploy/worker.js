@@ -70,7 +70,9 @@ export default {
     }
 
     const url = new URL(request.url);
-    const cleanPath = url.pathname.replace(/^\/+|\/+$/g, "");
+    const cleanPath = url.pathname
+      .replace(/^\/+|\/+$/g, "")
+      .replace(/^(auto-db|autodb)(?:\/|$)/i, "");
     const ttl = Number(env.CACHE_TTL_SECONDS || 300);
 
     try {
