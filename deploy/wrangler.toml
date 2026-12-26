@@ -4,7 +4,7 @@ compatibility_date = "2026-01-01"
 
 [vars]
 # Ganti dengan pemilik, nama repo, dan branch GitHub publik Anda
-GITHUB_OWNER = "nabhan-rpE"
+GITHUB_OWNER = "nabhan-rp"
 GITHUB_REPO = "web-db-uploader-kit"
 GITHUB_BRANCH = "main"
 CACHE_TTL_SECONDS = "300"
